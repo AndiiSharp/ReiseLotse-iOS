@@ -1,0 +1,21 @@
+{
+  "appId": "de.reiselotse.ios",
+  "appName": "ReiseLotse",
+  "webDir": "www",
+  "backgroundColor": "#0A2E47",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0A2E47",
+    "scrollEnabled": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "launchShowDuration": 400,
+      "launchFadeOutDuration": 250,
+      "backgroundColor": "#0A2E47",
+      "showSpinner": false
+    }
+  }
+}
