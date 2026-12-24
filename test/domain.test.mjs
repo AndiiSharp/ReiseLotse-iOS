@@ -32,6 +32,7 @@ import {
   lookupAirportByCode,
   parseTravelOcr,
   planDailyBudget,
+  searchAirports,
   searchCountries,
 } from "../src-web/domain.js";
 
@@ -401,4 +402,11 @@ test("airportDirectoryHas60AirportsAndLookupWorks", () => {
   const lis = lookupAirportByCode("lis");
   assert.ok(lis != null);
   assert.equal(lis.city, "Lissabon");
+});
+
+// 32
+test("airportDirectorySearchFindsByCityOrCountry", () => {
+  const spain = searchAirports("Spanien");
+  assert.ok(spain.some((a) => a.iata === "PMI"));
+  assert.ok(spain.some((a) => a.iata === "BCN"));
 });
