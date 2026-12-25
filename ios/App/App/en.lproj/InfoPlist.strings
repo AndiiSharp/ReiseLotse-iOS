@@ -1,3 +1,0 @@
-NSCameraUsageDescription = "ReiseLotse uses the camera to scan boarding passes, tickets, vouchers, receipts, and passports locally via OCR.";
-NSPhotoLibraryUsageDescription = "ReiseLotse imports selected photos locally.";
-NSFaceIDUsageDescription = "Use Face ID to unlock ReiseLotse.";

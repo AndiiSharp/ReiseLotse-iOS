@@ -7,15 +7,15 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>de</string>
 	<key>CFBundleLocalizations</key>
-	<array><string>de</string><string>en</string></array>
+	<array><string>de</string></array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>ReiseLotse nutzt die Kamera, um Bordkarten, Bahntickets, Hotelvoucher, Belege und Pässe lokal per OCR zu scannen. Alle Bilder bleiben auf deinem Gerät.</string>
+	<string>ReiseLotse nutzt die Kamera, um Tickets, Belege und Ausweise zu scannen. Die Bilder bleiben auf deinem Gerät.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>ReiseLotse liest von dir ausgewählte Fotos von Reisedokumenten und Belegen lokal ein. Alle Bilder bleiben auf deinem Gerät.</string>
+	<string>ReiseLotse liest von dir ausgewählte Fotos von Tickets und Belegen ein. Die Bilder bleiben auf deinem Gerät.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Mit Face ID entsperrst du deinen ReiseLotse-Tresor.</string>
+	<string>Mit Face ID entsperrst du ReiseLotse.</string>
 	<key>CFBundleDisplayName</key>
         <string>ReiseLotse</string>
 	<key>CFBundleExecutable</key>

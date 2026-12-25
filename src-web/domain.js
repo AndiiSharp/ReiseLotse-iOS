@@ -197,7 +197,7 @@ export function evaluateDocumentExpiry(doc, referenceEpochDay, tripEndEpochDay) 
   const daysAfterTrip = expiry - checkDate;
 
   if (daysLeft < 0) {
-    return { document: doc, severity: DOC_EXPIRY_SEVERITY.EXPIRED, daysUntilExpiry: daysLeft, hint: `Seit ${Math.abs(daysLeft)} Tagen abgelaufen – vor Abreise erneuern` };
+    return { document: doc, severity: DOC_EXPIRY_SEVERITY.EXPIRED, daysUntilExpiry: daysLeft, hint: `Seit ${Math.abs(daysLeft)} ${daysLeft === -1 ? "Tag" : "Tagen"} abgelaufen – vor Abreise erneuern` };
   }
   if (daysAfterTrip < 0) {
     return { document: doc, severity: DOC_EXPIRY_SEVERITY.EXPIRING_SOON, daysUntilExpiry: daysLeft, hint: `Läuft während der Reise ab (in ${daysLeft} Tagen)` };
@@ -417,10 +417,10 @@ export function generateDefaultChecklist(tripId, startDateEpochDay) {
     ["ONE_DAY", "Kühlschrank leeren & Müll rausbringen", false, -1],
     ["DEPARTURE", "Fenster schließen, Herd & Heizung kontrollieren", true, 0],
     ["DEPARTURE", "Ausweise, Tickets, Karten & Haustürschlüssel einstecken", true, 0],
-    ["ON_TRIP", "Belege direkt per Kamera-OCR im Budget erfassen", false, 1],
+    ["ON_TRIP", "Belege direkt per Kamera in der Reisekasse erfassen", false, 1],
     ["ON_TRIP", "Rückreise-Check vor Hotel-Checkout durchgehen", false, 1],
-    ["AFTER_TRIP", "Gruppen-Schuldenausgleich abschließen", false, 7],
-    ["AFTER_TRIP", "Reisemappe als PDF exportieren & Backup sichern", false, 7],
+    ["AFTER_TRIP", "Reisekasse abrechnen", false, 7],
+    ["AFTER_TRIP", "Reise sichern", false, 7],
   ];
   return items.map(([phase, title, isHighPriority, offset]) => ({
     id: uid("cl"),
@@ -439,7 +439,7 @@ export function createStarterDemoTrip(todayDay = todayEpochDay()) {
   const end = start + 4;
   const trip = {
     id: tripId,
-    title: "Lissabon Frühlings-Kurztrip",
+    title: "Ein paar Tage Lissabon",
     destination: "Lissabon",
     countryCode: "PT",
     countryName: "Portugal",
@@ -480,7 +480,7 @@ export function createStarterDemoTrip(todayDay = todayEpochDay()) {
   const checklist = generateDefaultChecklist(tripId, start);
   for (let i = 0; i < 4; i++) checklist[i].isDone = true;
   const journal = [
-    { id: uid("jn"), tripId, dateEpochDay: todayDay, title: "Vorfreude auf Lissabon", mood: "Gut", content: "Flug und Hotel im Baixa-Viertel bestätigt. Pastéis de Belém stehen ganz oben auf der Liste!" },
+    { id: uid("jn"), tripId, dateEpochDay: todayDay, title: "Alles gebucht", mood: "Gut", content: "Flug und Hotel in der Baixa sind bestätigt. Ganz oben auf der Liste: Pastéis de Belém." },
   ];
   return { trip, travelers, itinerary, packing, expenses, documents, checklist, journal };
 }

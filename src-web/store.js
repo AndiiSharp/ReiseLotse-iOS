@@ -12,8 +12,10 @@ export function defaultSettings() {
     colorWorld: "ocean",
     pinHash: null,
     biometricsEnabled: false,
-    privacyScreen: false,
-    remindersEnabled: true,
+    darkMode: false,
+    highContrast: false,
+    reducedMotion: false,
+    remindersEnabled: false,
     reminderDaysBefore: 7,
   };
 }
@@ -79,6 +81,5 @@ export function saveState(st) {
   localStorage.setItem(KEY, JSON.stringify(st));
 }
 
-export function resetState() {
-  localStorage.removeItem(KEY);
-}
+export const savedRaw = () => localStorage.getItem(KEY);
+export const clearState = () => localStorage.removeItem(KEY);
