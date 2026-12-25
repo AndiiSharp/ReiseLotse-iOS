@@ -21,7 +21,7 @@
       await D.until(D.ready); await prep?.();
       if (D.mode === 'selftest') { await D.report(await self()); return; }
       if (D.mode === 'video') { await D.mark(true, '#ff00ff'); await wait(2500); D.mark(false); await video(); D.park(); await D.mark(true, '#00ff00'); D.done = true; }
-    } catch (e) { errs.push(String(e?.stack || e)); await D.report({ ok: false }); }
+    } catch (e) { errs.push(`${e?.message || e} ${e?.stack || ''}`); await D.report({ ok: false }); }
   });
 })();
 // ReiseLotse: Beispieldaten, Selbsttest der nativen Teile und Rundgang.
@@ -63,7 +63,7 @@
     const r = {}, G = __gp, P = Capacitor.Plugins.ReiseNative || Capacitor.registerPlugin('ReiseNative');
     r.features = await P.features(); const o = await P.recognize({ data: draw() }); r.text = o.text; r.ocr = /1166/.test(o.text) && /RL84KP/i.test(o.text);
     r.privacy = await P.setPrivacy({ on: true }).then(() => P.setPrivacy({ on: false })).then(() => true, (e) => String(e));
-    D.seed(); G.go(2); await wait(300); const n = G.state.packing.filter((p) => p.isPacked).length; document.querySelector('.tick').click(); await wait(400); r.done = G.state.packing.filter((p) => p.isPacked).length !== n; document.querySelector('[data-undo]').click(); await wait(400); r.undo = G.state.packing.filter((p) => p.isPacked).length === n;
+    D.seed(); G.go(2); await wait(300); const n = G.state.packing.filter((p) => p.isPacked).length; document.querySelector('.tick:not(.on)').click(); await wait(400); r.done = G.state.packing.filter((p) => p.isPacked).length !== n; document.querySelector('[data-undo]').click(); await wait(400); r.undo = G.state.packing.filter((p) => p.isPacked).length === n;
     const back = G.readPayload(await G.decryptBackupPayload(await G.encryptBackupPayload(G.backupPayload(G.state), 'geheim1'), 'geheim1')); r.backup = G.LISTS.every((k) => back[k].length === G.state[k].length);
     r.tabs = []; for (let t = 4; t >= 0; t--) { G.go(t); await wait(250); r.tabs.push(document.getElementById('content').innerText.length > 100); }
     r.ok = r.ocr && r.privacy === true && r.done && r.undo && r.backup && r.tabs.every(Boolean); return r;
